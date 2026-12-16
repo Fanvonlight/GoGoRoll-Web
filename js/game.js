@@ -3487,7 +3487,14 @@
       <p class="small-note">科研、实习、毕业设计、课表与逐节课程安排已对照 Ren'Py 2.64 源码补齐；代课、点名等其余系统仍在继续迁移。</p>`;
   }
   function showAbout() {
-    showModal(`<div class="label">ABOUT</div><h2>GoGoRoll 纯 HTML 版</h2><p class="muted">这是同一套大学模拟游戏的无引擎网页版本：没有 Ren'Py，没有音乐，没有角色立绘；背景图保留。所有状态保存在当前浏览器。</p><div class="modal-actions"><button class="btn primary" onclick="GG.closeModal()">知道了</button></div>`);
+    showModal(`<div class="label">ABOUT</div><h2>GoGoRoll 纯 HTML 版</h2>
+    <p class="muted">
+    这是一款无聊又坐牢的大学模拟游戏。爱发电地址：
+    <a href="https://afdian.com/a/Fanvonlight"
+       target="_blank"
+       rel="noopener noreferrer">https://afdian.com/a/Fanvonlight</a>。
+  </p>
+    <div class="modal-actions"><button class="btn primary" onclick="GG.closeModal()">知道了</button></div>`);
   }
   function render() {
     if (screen === "title") renderTitle();
