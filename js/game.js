@@ -769,6 +769,7 @@
       if (!Number.isFinite(c.attendance)) c.attendance = 100;
     }
     if (!["slack", "normal", "serious"].includes(S.classModeToday)) S.classModeToday = "normal";
+    if (typeof S.courseIntroPending !== "boolean") S.courseIntroPending = false;
     if (!Number.isFinite(S.enrollmentYear)) S.enrollmentYear = defaultEnrollmentYear(S.year, S.semester);
     if (typeof S.lastGpa !== "number") S.lastGpa = 0;
     if (typeof S.researchPoints !== "number") S.researchPoints = 0;
@@ -1642,7 +1643,7 @@
       phoneApps: [], phoneUsed: {}, stock: { prices: {}, shares: {}, cost: {}, lastDay: 0 },
       peApp: "", peTaskStamp: "", onlinePoliticsVideo: false, onlinePoliticsQuiz: false, onlinePoliticsScore: 0,
       g2048: { board: [], score: 0 }, snake: { body: [], dir: "right", food: null, score: 0, alive: true, running: false },
-      loan: { principal: 0, due: 0, dueDay: 0 }, log: [], ended: null, grades: {}, roommateIntroPending: true,
+      loan: { principal: 0, due: 0, dueDay: 0 }, log: [], ended: null, grades: {}, roommateIntroPending: true, courseIntroPending: true,
       cet4: false, cet6: false, cet4Awarded: false, cet6Awarded: false,
       bg: "dorm", faculty: majorCategory(setup.major)
     };
@@ -2483,7 +2484,7 @@
       S.semester = "秋季学期";
       S.year += 1;
     }
-    S.day = 1; S.weekday = 0; S.ap = maxApForToday(); S.classModeToday = "normal"; S.midtermDone = false; S.finalDone = false;
+    S.day = 1; S.weekday = 0; S.ap = maxApForToday(); S.classModeToday = "normal"; S.courseIntroPending = false; S.midtermDone = false; S.finalDone = false;
     S.courses = []; S.grades = {};
     S.signups = []; S.compDone = []; S.prep = {}; S.phoneUsed = {};
     if (!(S.year === 1 && S.semester === "秋季学期") && !S.phoneApps.includes("second_class")) S.phoneApps.unshift("second_class");
@@ -3447,7 +3448,27 @@
     showModal(`<div class="label">DORM / 宿舍</div>
       <p style="font-size:16px;line-height:1.9;margin:12px 0 16px">${esc(line)}</p>
       <div class="grid g3">${cards}</div>
+      <div class="modal-actions"><button class="btn primary" onclick="GG.roommateIntroDone()">继续</button></div>`, true);
+  }
+  function showCourseIntro() {
+    if (!S) return;
+    const names = (S.courses || []).map(c => c.name).join("、") || "暂无课程";
+    const count = (S.courses || []).length;
+    showModal(`<div class="label">CAMPUS / 开学</div>
+      <h2>课程表与二课</h2>
+      <p style="font-size:15px;line-height:1.9;margin:10px 0">你在教务系统查看课程表——${esc(names)}，一共${count}门课。</p>
+      <p style="font-size:15px;line-height:1.9;margin:10px 0">课业之外，你还可以参加一些比赛或者活动。<br>参加活动或比赛得奖都可能获得二课分。</p>
+      <p style="font-size:15px;line-height:1.9;margin:10px 0">二课分分为思想成长、社会实践、创新创业、学术科技竞赛、志愿服务、文体活动、工作履历、外语证书八类，总分无上限，毕业要求总分至少100分且八类每类至少1分。</p>
+      <p style="font-size:15px;line-height:1.9;margin:10px 0">二课学分在每学期的综测中占比20%，综测里超过100分按100分算，影响奖学金和推免资格。<br>每学期的二课分都会记录在案，争取推免或奖学金的学生基本都会拉满二课分。</p>
       <div class="modal-actions"><button class="btn primary" onclick="GG.closeModal()">继续</button></div>`, true);
+  }
+  function roommateIntroDone() {
+    closeModal();
+    if (S && S.courseIntroPending) {
+      S.courseIntroPending = false;
+      saveGame();
+      showCourseIntro();
+    }
   }
   function rulesHtml() {
     return `<div class="label">HOW TO PLAY / 玩法</div><h2>游戏说明</h2>
@@ -3510,6 +3531,7 @@
     },
     showAbout,
     closeModal,
+    roommateIntroDone,
     setTab(t) { tab = t; render(); },
     saveNow() { saveGame(); if (S) log("游戏已保存。", "good"); render(); },
     openAutoWeek() { openAutoWeekModal(); },
