@@ -1,10 +1,15 @@
 # GoGoRoll-Web
 
-《GoGoRoll 竞赛咯》网页版：一款发生在大学校园里的学期模拟游戏。
+《GoGoRoll 竞赛咯》是一款大学校园模拟游戏。
 
 你将经历开学、上课、考试、竞赛、社团、手机社交、科研实习，直到毕业。
 
+游戏地址：<https://fanvonlight.github.io/GoGoRoll-Web/>
+
 仓库地址：<https://github.com/Fanvonlight/GoGoRoll-Web>
+
+爱发电：<https://afdian.com/a/Fanvonlight>
+
 
 ## 玩法
 
