@@ -3489,7 +3489,7 @@
   function showAbout() {
     showModal(`<div class="label">ABOUT</div><h2>GoGoRoll 纯 HTML 版</h2>
     <p class="muted">
-    这是一款无聊又坐牢的大学模拟游戏。爱发电地址：
+    这是一款无聊又坐牢的大学模拟游戏。<br>以防万一您想给我打钱，我的爱发电地址是<br>
     <a href="https://afdian.com/a/Fanvonlight"
        target="_blank"
        rel="noopener noreferrer">https://afdian.com/a/Fanvonlight</a>。
