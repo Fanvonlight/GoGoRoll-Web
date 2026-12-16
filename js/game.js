@@ -3487,9 +3487,9 @@
       <p class="small-note">科研、实习、毕业设计、课表与逐节课程安排已对照 Ren'Py 2.64 源码补齐；代课、点名等其余系统仍在继续迁移。</p>`;
   }
   function showAbout() {
-    showModal(`<div class="label">ABOUT</div><h2>GoGoRoll 纯 HTML 版</h2>
+    showModal(`<div class="label">ABOUT</div><h2>关于本作</h2>
     <p class="muted">
-    这是一款无聊又坐牢的大学模拟游戏。<br>以防万一您想给我打钱，我的爱发电地址是<br>
+    本作全名《GoGoRoll竞赛喽 本科竞赛模拟》，是一款无聊又坐牢的大学模拟游戏。<br>以防万一您想给我打钱，我的爱发电地址是<br>
     <a href="https://afdian.com/a/Fanvonlight"
        target="_blank"
        rel="noopener noreferrer">https://afdian.com/a/Fanvonlight</a>。
